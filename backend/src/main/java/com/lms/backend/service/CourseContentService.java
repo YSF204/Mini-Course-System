@@ -18,15 +18,13 @@ public class CourseContentService {
     @Autowired
     private CourseRepository courseRepository;
 
-    public CourseContent uploadContent(Long courseId, String title, String type, String url) {
+    public CourseContent uploadContent(Long courseId, String title, String content) {
         Course course = courseRepository.findById(courseId).orElseThrow();
-        CourseContent content = new CourseContent();
-        content.setTitle(title);
-        content.setType(CourseContent.ContentType.valueOf(type));
-        content.setFileUrl(url); // Set fileUrl as the primary field
-        content.setUrl(url);     // Keep url for backward compatibility
-        content.setCourse(course);
-        return contentRepository.save(content);
+        CourseContent courseContent = new CourseContent();
+        courseContent.setTitle(title);
+        courseContent.setContent(content);
+        courseContent.setCourse(course);
+        return contentRepository.save(courseContent);
     }
 
     public List<CourseContent> getContentsByCourse(Long courseId) {

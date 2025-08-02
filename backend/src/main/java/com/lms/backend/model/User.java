@@ -2,7 +2,6 @@ package com.lms.backend.model;
 
 import jakarta.persistence.*;
 import lombok.*;
-import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "users")
@@ -30,12 +29,8 @@ public class User {
 
     private String username;
 
-    @Column(name = "created_at")
-    private LocalDateTime createdAt;
-
     @PrePersist
     protected void onCreate() {
-        createdAt = LocalDateTime.now();
         if (username == null || username.isEmpty()) {
             username = name.toLowerCase().replace(" ", "_");
         }

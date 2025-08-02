@@ -26,7 +26,7 @@ function Home() {
             Welcome to La Masia School
           </h1>
           <p className="text-white mb-6 drop-shadow text-2xl ">
-            Empowering education through interactive courses and smart quizzes.
+            Empowering education through interactive courses and learning.
             <br />
           </p>
         </div>
@@ -38,10 +38,10 @@ function Home() {
             Browse Courses
           </Link>
           <Link
-            to="/quizzes"
+            to="/profile"
             className="w-full flex justify-center py-3 px-4 border border-blue-600 rounded-lg shadow-sm text-sm font-medium text-blue-600 bg-white hover:bg-blue-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-all duration-200"
           >
-            Take a Quiz
+            View Profile
           </Link>
         </div>
       </div>

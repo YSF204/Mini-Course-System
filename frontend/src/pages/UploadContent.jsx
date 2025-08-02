@@ -1,34 +1,38 @@
-
-
 import { useState, useEffect } from "react";
 import axios from "axios";
 import { useAuth } from "../auth/authContext";
+import { fetchInstructorCourses } from "../api/api";
 
 function UploadContent() {
   const [title, setTitle] = useState("");
-  const [type, setType] = useState("PDF");
-  const [file, setFile] = useState(null);
-  const [url, setUrl] = useState("");
-  const [uploadMethod, setUploadMethod] = useState("file"); // "file" or "url"
+  const [description, setDescription] = useState("");
   const [courses, setCourses] = useState([]);
   const [selectedCourse, setSelectedCourse] = useState("");
   const [isUploading, setIsUploading] = useState(false);
   const { user } = useAuth();
 
   useEffect(() => {
-    // Fetch courses for instructors
-    if (user?.role === "INSTRUCTOR" || user?.role === "ADMIN") {
-      fetchCourses();
+    if (user?.role === "INSTRUCTOR") {
+      fetchInstructorCoursesData();
+    } else if (user?.role === "ADMIN") {
+      fetchAllCourses();
     }
   }, [user]);
 
-  const fetchCourses = async () => {
+  const fetchInstructorCoursesData = async () => {
     try {
-      // Get auth token from localStorage
+      const instructorCourses = await fetchInstructorCourses(user.id);
+      setCourses(instructorCourses);
+    } catch (error) {
+      console.error("Error fetching instructor courses:", error);
+    }
+  };
+
+  const fetchAllCourses = async () => {
+    try {
       const token = localStorage.getItem('token');
       const headers = {};
       
-      // Add authorization header if token exists
       if (token) {
         headers.Authorization = `Bearer ${token}`;
       }
@@ -40,11 +44,6 @@ function UploadContent() {
     } catch (error) {
       console.error("Error fetching courses:", error);
     }
-  };
-
-  const handleFileChange = (e) => {
-    const selectedFile = e.target.files[0];
-    setFile(selectedFile);
   };
 
   const handleSubmit = async (e) => {
@@ -60,37 +59,25 @@ function UploadContent() {
       return;
     }
 
-    if (uploadMethod === "file" && !file) {
-      alert("Please select a file");
-      return;
-    }
-
-    if (uploadMethod === "url" && !url.trim()) {
-      alert("Please enter a URL");
+    if (!description.trim()) {
+      alert("Please enter a description");
       return;
     }
 
     setIsUploading(true);
 
-    try {
-      const formData = new FormData();
-      formData.append("courseId", selectedCourse);
-      formData.append("title", title);
-      formData.append("type", type);
-      
-      if (uploadMethod === "file") {
-        formData.append("file", file);
-      } else {
-        formData.append("url", url);
-      }
+    const formData = new FormData();
+    formData.append("courseId", selectedCourse);
+    formData.append("title", title);
+    formData.append("url", description);
 
-      // Get auth token from localStorage
+    try {
+      await axios.post("http://localhost:8080/api/contents/upload", formData);
       const token = localStorage.getItem('token');
       const headers = {
         "Content-Type": "multipart/form-data",
       };
       
-      // Add authorization header if token exists
       if (token) {
         headers.Authorization = `Bearer ${token}`;
       }
@@ -101,20 +88,13 @@ function UploadContent() {
 
       alert("Content uploaded successfully!");
       
-      // Reset form
       setTitle("");
-      setType("PDF");
-      setFile(null);
-      setUrl("");
+      setDescription("");
       setSelectedCourse("");
-      
-      // Reset file input
-      const fileInput = document.getElementById("file-upload");
-      if (fileInput) fileInput.value = "";
       
     } catch (error) {
       console.error("Upload error:", error);
-      alert("Failed to upload content. Please try again.");
+      alert("Failed to upload content");
     } finally {
       setIsUploading(false);
     }
@@ -137,11 +117,11 @@ function UploadContent() {
         <div className="text-center mb-8">
           <div className="mx-auto w-16 h-16 bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl flex items-center justify-center mb-4 shadow-lg">
             <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
             </svg>
           </div>
           <h1 className="text-3xl font-bold text-gray-800 mb-2">Upload Content</h1>
-          <p className="text-gray-600">Share educational materials with your students</p>
+          <p className="text-gray-600">Add text content to your courses</p>
         </div>
 
         <div className="bg-white rounded-2xl p-8 border border-gray-200 shadow-lg">
@@ -182,91 +162,20 @@ function UploadContent() {
                 />
               </div>
 
-              {/* Content Type */}
+              {/* Description */}
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Content Type
+                  Description
                 </label>
-                <select
-                  value={type}
-                  onChange={(e) => setType(e.target.value)}
+                <textarea
+                  value={description}
+                  onChange={(e) => setDescription(e.target.value)}
                   className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                >
-                  <option value="PDF">PDF</option>
-                  <option value="VIDEO">Video</option>
-                </select>
+                  rows="6"
+                  placeholder="Enter content description..."
+                  required
+                />
               </div>
-
-              {/* Upload Method Selection */}
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Upload Method
-                </label>
-                <div className="flex space-x-4">
-                  <label className="flex items-center">
-                    <input
-                      type="radio"
-                      value="file"
-                      checked={uploadMethod === "file"}
-                      onChange={(e) => setUploadMethod(e.target.value)}
-                      className="mr-2"
-                    />
-                    Upload File
-                  </label>
-                  <label className="flex items-center">
-                    <input
-                      type="radio"
-                      value="url"
-                      checked={uploadMethod === "url"}
-                      onChange={(e) => setUploadMethod(e.target.value)}
-                      className="mr-2"
-                    />
-                    Provide URL
-                  </label>
-                </div>
-              </div>
-
-              {/* File Upload or URL Input */}
-              {uploadMethod === "file" ? (
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Upload File
-                  </label>
-                  <div className="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center hover:border-blue-400 transition-colors">
-                    <svg className="w-12 h-12 text-gray-400 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
-                    </svg>
-                    <input
-                      type="file"
-                      className="hidden"
-                      id="file-upload"
-                      onChange={handleFileChange}
-                      accept=".pdf,.doc,.docx,.mp4,.avi,.mov,.wmv"
-                    />
-                    <label
-                      htmlFor="file-upload"
-                      className="cursor-pointer text-blue-600 hover:text-blue-700 font-medium"
-                    >
-                      {file ? file.name : "Click to upload file"}
-                    </label>
-                    <p className="text-gray-500 text-sm mt-2">PDF, DOC, or video files</p>
-                  </div>
-                </div>
-              ) : (
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Content URL
-                  </label>
-                  <input
-                    type="url"
-                    value={url}
-                    onChange={(e) => setUrl(e.target.value)}
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                    placeholder="Enter content URL..."
-                    required={uploadMethod === "url"}
-                  />
-                </div>
-              )}
 
               {/* Submit Button */}
               <div className="pt-4">

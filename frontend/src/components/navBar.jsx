@@ -6,26 +6,27 @@ function NavBar() {
   const { user, logout } = useAuth();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
-  const isAdmin = user?.role === "ADMIN";
+  // Check user roles
   const isUser = user?.role === "USER";
   const isInstructor = user?.role === "INSTRUCTOR";
+  const isAdmin = user?.role === "ADMIN";
 
   return (
-    <nav className="sticky top-0 z-50 w-full bg-gradient-to-r from-slate-900 via-purple-900 to-slate-900 shadow-lg border-b border-purple-500/20">
+    <nav className="bg-gradient-to-r from-purple-600 via-blue-600 to-purple-700 shadow-lg sticky top-0 z-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           {/* Logo */}
-          <Link to="/" className="flex items-center space-x-2 group">
-            <div className="w-8 h-8 bg-gradient-to-br from-purple-400 to-blue-500 rounded-lg flex items-center justify-center">
-              <span className="text-white font-bold text-sm">LM</span>
-            </div>
-            <span className="text-xl font-bold bg-gradient-to-r from-purple-400 to-blue-400 bg-clip-text text-transparent group-hover:from-purple-300 group-hover:to-blue-300 transition-all duration-300">
-              La Masia
-            </span>
-          </Link>
+          <div className="flex-shrink-0">
+            <Link
+              to="/"
+              className="text-white text-2xl font-bold no-underline hover:no-underline hover:text-purple-200 transition-colors duration-200"
+            >
+              LMS
+            </Link>
+          </div>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-8">
+          <div className="hidden md:flex items-center space-x-6">
             <Link
               to="/"
               className="text-white no-underline hover:no-underline hover:text-white hover:bg-white/10 px-3 py-2 rounded-lg transition-all duration-200 font-medium"
@@ -37,12 +38,6 @@ function NavBar() {
               className="text-white no-underline hover:no-underline hover:text-white hover:bg-white/10 px-3 py-2 rounded-lg transition-all duration-200 font-medium"
             >
               Courses
-            </Link>
-            <Link
-              to="/quizzes"
-              className="text-white no-underline hover:no-underline hover:text-white hover:bg-white/10 px-3 py-2 rounded-lg transition-all duration-200 font-medium"
-            >
-              Quizzes
             </Link>
             
             {/* Profile link for all logged-in users */}
@@ -164,12 +159,6 @@ function NavBar() {
                 className="text-gray-300 no-underline hover:no-underline hover:text-white hover:bg-white/10 px-3 py-2 rounded-lg transition-all duration-200"
               >
                 Courses
-              </Link>
-              <Link
-                to="/quizzes"
-                className="text-gray-300 no-underline hover:no-underline hover:text-white hover:bg-white/10 px-3 py-2 rounded-lg transition-all duration-200"
-              >
-                Quizzes
               </Link>
               
               {/* Profile link for all logged-in users */}
