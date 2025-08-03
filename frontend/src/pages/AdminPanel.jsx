@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { 
   fetchAllUsers, 
   updateUserRole, 
@@ -14,7 +14,6 @@ function AdminPanel() {
   const { user } = useAuth();
   const [users, setUsers] = useState([]);
   const [courses, setCourses] = useState([]);
-  const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [successMessage, setSuccessMessage] = useState("");
   const [editingUser, setEditingUser] = useState(null);
@@ -35,7 +34,6 @@ function AdminPanel() {
 
   const loadData = async () => {
     try {
-      setLoading(true);
       const [userData, courseData] = await Promise.all([
         fetchAllUsers(),
         fetchCourses()
@@ -47,7 +45,6 @@ function AdminPanel() {
       setError("Failed to load data");
       console.error(err);
     } finally {
-      setLoading(false);
     }
   };
 
@@ -145,24 +142,13 @@ function AdminPanel() {
 
   const instructors = users.filter(u => u.role === "INSTRUCTOR");
 
-  if (loading) {
-    return (
-      <div className="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 p-6">
-        <div className="max-w-6xl mx-auto">
-          <div className="flex items-center justify-center h-64">
-            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-purple-400"></div>
-          </div>
-        </div>
-      </div>
-    );
-  }
+ 
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 p-6">
       <div className="max-w-6xl mx-auto">
         <div className="mb-8">
           <h1 className="text-4xl font-bold text-white mb-2">Admin Panel</h1>
-          <p className="text-gray-300">Welcome, {user?.name}! Manage users, courses, and assignments.</p>
         </div>
 
         {error && (

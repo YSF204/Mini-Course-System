@@ -5,13 +5,12 @@ import Courses from "./pages/courses";
 import Profile from "./pages/profile";
 import AdminPanel from "./pages/AdminPanel";
 import UserDashboard from "./pages/UserDashboard";
-import Unauthorized from "./pages/Unauthorized";
 import UploadContent from "./pages/UploadContent";
 import MyEnrollments from "./pages/MyEnrollments";
 
 import Login from "./components/logIn";
 import Signup from "./components/signUp";
-import Navbar from "./components/navBar";
+import Navbar from "./components/navbar";
 import PrivateRoute from "./components/ProtectedRoute";
 
 function App() {
@@ -23,7 +22,6 @@ function App() {
         <Route path="/" element={<Home />} />
         <Route path="/login" element={<Login />} />
         <Route path="/signup" element={<Signup />} />
-        <Route path="/unauthorized" element={<Unauthorized />} />
 
         {/* Authenticated USER or ADMIN or INSTRUCTOR */}
         <Route

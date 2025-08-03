@@ -174,7 +174,6 @@ function Courses() {
             </svg>
           </div>
           <h1 className="text-3xl font-bold text-gray-800 mb-2">Available Courses</h1>
-          <p className="text-gray-600">Discover and explore our comprehensive course catalog</p>
         </div>
 
         <div className="mb-8">
@@ -188,7 +187,7 @@ function Courses() {
               <input
                 type="text"
                 className="w-full pl-10 pr-4 py-3 bg-white border border-gray-300 rounded-lg text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200 shadow-sm"
-                placeholder="Search by title, instructor, or category..."
+                placeholder="Search by title , instructor or category"
                 onChange={handleFilter}
               />
             </div>
