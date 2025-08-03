@@ -74,20 +74,20 @@ Lamasia LMS is a comprehensive Learning Management System built with modern web 
 
 ### Step 1: Clone the Repository
 ```bash
-git clone https://github.com/yourusername/lamasia-lms.git
-cd lamasia-lms
+git clone https://github.com/Palestine-Ploytechnic-University/Ter-stegen-haters
+cd Ter-stegen-haters
 ```
 
 ### Step 2: Create MySQL Database
 Open MySQL and run:
 ```sql
-CREATE DATABASE lamasia_lms;
+CREATE DATABASE lms;
 ```
 
 ### Step 3: Configure Backend
 Navigate to `backend/src/main/resources/application.properties` and update these lines with your MySQL credentials:
 ```ini
-spring.datasource.url=jdbc:mysql://localhost:3306/lamasia_lms
+spring.datasource.url=jdbc:mysql://localhost:3306/lms
 spring.datasource.username=your_mysql_username
 spring.datasource.password=your_mysql_password
 ```
