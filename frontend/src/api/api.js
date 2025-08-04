@@ -105,3 +105,9 @@ export async function deleteUser(userId) {
   if (!res.ok) throw new Error("Failed to delete user");
   return { success: true };
 }
+
+export async function fetchCourseContent(courseId) {
+  const res = await fetch(`${API_BASE}/courses/${courseId}/content`);
+  if (!res.ok) throw new Error("Failed to fetch course content");
+  return res.json();
+}

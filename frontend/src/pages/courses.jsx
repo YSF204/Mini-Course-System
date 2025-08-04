@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
 import { useAuth } from "../auth/authContext";
+import { fetchCourseContent } from "../api/api";
 
 function Courses() {
   const [courses, setCourses] = useState([]);
@@ -28,16 +29,14 @@ function Courses() {
     );
   };
 
-  const viewCourseContent = (course) => {
+  const viewCourseContent = async (course) => {
     setSelectedCourse(course);
-    axios
-      .get(`http://localhost:8080/api/courses/${course.id}/content`)
-      .then((res) => {
-        setCourseContent(res.data);
-      })
-      .catch(() => {
-        setCourseContent([]);
-      });
+    try {
+      const data = await fetchCourseContent(course.id);
+      setCourseContent(data);
+    } catch (error) {
+      setCourseContent([]);
+    }
   };
 
   const handleEnroll = async (courseId) => {

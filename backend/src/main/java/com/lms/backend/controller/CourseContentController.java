@@ -30,7 +30,7 @@ public class CourseContentController {
         }
     }
 
-    @GetMapping("/contents/course/{courseId}")
+    @GetMapping("/courses/{courseId}/content")
     public ResponseEntity<List<CourseContent>> getCourseContent(@PathVariable Long courseId) {
         try {
             List<CourseContent> contents = courseContentService.getContentsByCourse(courseId);
@@ -40,23 +40,4 @@ public class CourseContentController {
         }
     }
 
-    @GetMapping("/courses/{courseId}/content")
-    public ResponseEntity<List<CourseContent>> getCourseContentAlternative(@PathVariable Long courseId) {
-        try {
-            List<CourseContent> contents = courseContentService.getContentsByCourse(courseId);
-            return ResponseEntity.ok(contents);
-        } catch (Exception e) {
-            return ResponseEntity.badRequest().build();
-        }
-    }
-
-    @GetMapping("/course-contents/course/{courseId}")
-    public ResponseEntity<List<CourseContent>> getCourseContentLegacy(@PathVariable Long courseId) {
-        try {
-            List<CourseContent> contents = courseContentService.getContentsByCourse(courseId);
-            return ResponseEntity.ok(contents);
-        } catch (Exception e) {
-            return ResponseEntity.badRequest().build();
-        }
-    }
 }

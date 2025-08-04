@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import axios from "axios";
+import { fetchCourseContent } from "../api/api";
 
 const CourseContentList = ({ courseId }) => {
   const [contents, setContents] = useState([]);
@@ -7,10 +7,8 @@ const CourseContentList = ({ courseId }) => {
   useEffect(() => {
     const fetchContents = async () => {
       try {
-        const response = await axios.get(
-          `http://localhost:8080/api/course-contents/course/${courseId}`
-        );
-        setContents(response.data);
+        const data = await fetchCourseContent(courseId);
+        setContents(data);
       } catch (error) {
         console.error("Error loading contents:", error);
       }
