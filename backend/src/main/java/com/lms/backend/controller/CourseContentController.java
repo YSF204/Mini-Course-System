@@ -16,12 +16,12 @@ public class CourseContentController {
     @Autowired
     private CourseContentService courseContentService;
 
-    // Handle text content upload
+ 
     @PostMapping("/contents/upload")
     public ResponseEntity<CourseContent> uploadContent(
             @RequestParam Long courseId,
             @RequestParam String title,
-            @RequestParam String url) { // url parameter contains the content text
+            @RequestParam String url) { 
         try {
             CourseContent content = courseContentService.uploadContent(courseId, title, url);
             return ResponseEntity.ok(content);
@@ -30,7 +30,6 @@ public class CourseContentController {
         }
     }
 
-    // Get course content
     @GetMapping("/contents/course/{courseId}")
     public ResponseEntity<List<CourseContent>> getCourseContent(@PathVariable Long courseId) {
         try {
@@ -41,7 +40,6 @@ public class CourseContentController {
         }
     }
 
-    // Alternative endpoint for course content (used by courses.jsx)
     @GetMapping("/courses/{courseId}/content")
     public ResponseEntity<List<CourseContent>> getCourseContentAlternative(@PathVariable Long courseId) {
         try {
@@ -52,7 +50,6 @@ public class CourseContentController {
         }
     }
 
-    // Legacy endpoint for compatibility
     @GetMapping("/course-contents/course/{courseId}")
     public ResponseEntity<List<CourseContent>> getCourseContentLegacy(@PathVariable Long courseId) {
         try {

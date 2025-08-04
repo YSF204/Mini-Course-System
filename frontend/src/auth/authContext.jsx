@@ -25,12 +25,11 @@ export const AuthProvider = ({ children }) => {
       setLoading(true);
       setError(null);
       const response = await apiLogin(email, password);
-      
-      // Store user data and token
+
       setUser(response.user);
       localStorage.setItem("token", response.token);
       localStorage.setItem("user", JSON.stringify(response.user));
-      
+
       return response;
     } catch (err) {
       setError(err.message);
@@ -45,12 +44,11 @@ export const AuthProvider = ({ children }) => {
       setLoading(true);
       setError(null);
       const response = await apiRegister(name, email, password);
-      
-      // Store user data and token
+
       setUser(response.user);
       localStorage.setItem("token", response.token);
       localStorage.setItem("user", JSON.stringify(response.user));
-      
+
       return response;
     } catch (err) {
       setError(err.message);
@@ -71,15 +69,17 @@ export const AuthProvider = ({ children }) => {
   };
 
   return (
-    <AuthContext.Provider value={{ 
-      user, 
-      login, 
-      register, 
-      logout, 
-      loading, 
-      error, 
-      isAuthenticated 
-    }}>
+    <AuthContext.Provider
+      value={{
+        user,
+        login,
+        register,
+        logout,
+        loading,
+        error,
+        isAuthenticated,
+      }}
+    >
       {children}
     </AuthContext.Provider>
   );

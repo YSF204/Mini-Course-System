@@ -10,7 +10,7 @@ import MyEnrollments from "./pages/MyEnrollments";
 
 import Login from "./components/logIn";
 import Signup from "./components/signUp";
-import Navbar from "./components/navbar";
+import Navbar from "./components/navBar";
 import PrivateRoute from "./components/ProtectedRoute";
 
 function App() {
@@ -18,12 +18,10 @@ function App() {
     <>
       <Navbar />
       <Routes>
-        {/* Public routes */}
         <Route path="/" element={<Home />} />
         <Route path="/login" element={<Login />} />
         <Route path="/signup" element={<Signup />} />
 
-        {/* Authenticated USER or ADMIN or INSTRUCTOR */}
         <Route
           path="/profile"
           element={
@@ -41,7 +39,6 @@ function App() {
           }
         />
 
-        {/* USER-only */}
         <Route
           path="/user-dashboard"
           element={
@@ -59,7 +56,6 @@ function App() {
           }
         />
 
-        {/* ADMIN-only */}
         <Route
           path="/admin"
           element={
@@ -69,7 +65,6 @@ function App() {
           }
         />
 
-        {/* INSTRUCTOR-only */}
         <Route
           path="/upload-content"
           element={

@@ -1,12 +1,12 @@
 import { useState, useEffect } from "react";
-import { 
-  fetchAllUsers, 
-  updateUserRole, 
-  deleteUser, 
-  fetchCourses, 
-  createCourse, 
+import {
+  fetchAllUsers,
+  updateUserRole,
+  deleteUser,
+  fetchCourses,
+  createCourse,
   assignInstructorToCourse,
-  deleteCourse 
+  deleteCourse,
 } from "../api/api";
 import { useAuth } from "../auth/authContext";
 
@@ -18,14 +18,13 @@ function AdminPanel() {
   const [successMessage, setSuccessMessage] = useState("");
   const [editingUser, setEditingUser] = useState(null);
   const [activeTab, setActiveTab] = useState("users");
-  
-  // Course creation form state
+
   const [showCreateCourse, setShowCreateCourse] = useState(false);
   const [courseForm, setCourseForm] = useState({
     title: "",
     description: "",
     category: "",
-    instructorId: ""
+    instructorId: "",
   });
 
   useEffect(() => {
@@ -36,7 +35,7 @@ function AdminPanel() {
     try {
       const [userData, courseData] = await Promise.all([
         fetchAllUsers(),
-        fetchCourses()
+        fetchCourses(),
       ]);
       setUsers(userData);
       setCourses(courseData);
@@ -51,7 +50,9 @@ function AdminPanel() {
   const handleRoleChange = async (userId, newRole) => {
     try {
       await updateUserRole(userId, newRole);
-      setUsers(users.map(u => u.id === userId ? { ...u, role: newRole } : u));
+      setUsers(
+        users.map((u) => (u.id === userId ? { ...u, role: newRole } : u))
+      );
       setSuccessMessage(`User role updated to ${newRole}`);
       setEditingUser(null);
       setTimeout(() => setSuccessMessage(""), 3000);
@@ -65,7 +66,7 @@ function AdminPanel() {
     if (window.confirm("Are you sure you want to delete this user?")) {
       try {
         await deleteUser(userId);
-        setUsers(users.filter(u => u.id !== userId));
+        setUsers(users.filter((u) => u.id !== userId));
         setSuccessMessage("User deleted successfully");
         setTimeout(() => setSuccessMessage(""), 3000);
       } catch (err) {
@@ -82,12 +83,17 @@ function AdminPanel() {
         title: courseForm.title,
         description: courseForm.description,
         category: courseForm.category,
-        instructorId: courseForm.instructorId || null
+        instructorId: courseForm.instructorId || null,
       });
-      
+
       setCourses([...courses, newCourse]);
       setSuccessMessage("Course created successfully");
-      setCourseForm({ title: "", description: "", category: "", instructorId: "" });
+      setCourseForm({
+        title: "",
+        description: "",
+        category: "",
+        instructorId: "",
+      });
       setShowCreateCourse(false);
       setTimeout(() => setSuccessMessage(""), 3000);
     } catch (err) {
@@ -99,9 +105,14 @@ function AdminPanel() {
   const handleAssignInstructor = async (courseId, instructorId) => {
     try {
       await assignInstructorToCourse(courseId, instructorId);
-      const updatedCourses = courses.map(course => 
-        course.id === courseId 
-          ? { ...course, instructorId: instructorId, instructorName: users.find(u => u.id === parseInt(instructorId))?.name }
+      const updatedCourses = courses.map((course) =>
+        course.id === courseId
+          ? {
+              ...course,
+              instructorId: instructorId,
+              instructorName: users.find((u) => u.id === parseInt(instructorId))
+                ?.name,
+            }
           : course
       );
       setCourses(updatedCourses);
@@ -117,7 +128,7 @@ function AdminPanel() {
     if (window.confirm("Are you sure you want to delete this course?")) {
       try {
         await deleteCourse(courseId);
-        setCourses(courses.filter(c => c.id !== courseId));
+        setCourses(courses.filter((c) => c.id !== courseId));
         setSuccessMessage("Course deleted successfully");
         setTimeout(() => setSuccessMessage(""), 3000);
       } catch (err) {
@@ -140,9 +151,7 @@ function AdminPanel() {
     }
   };
 
-  const instructors = users.filter(u => u.role === "INSTRUCTOR");
-
- 
+  const instructors = users.filter((u) => u.role === "INSTRUCTOR");
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 p-6">
@@ -163,7 +172,6 @@ function AdminPanel() {
           </div>
         )}
 
-        {/* Tab Navigation */}
         <div className="mb-6">
           <div className="flex space-x-1 bg-white/10 rounded-lg p-1">
             <button
@@ -189,12 +197,15 @@ function AdminPanel() {
           </div>
         </div>
 
-        {/* User Management Tab */}
         {activeTab === "users" && (
           <div className="bg-white/10 backdrop-blur-sm rounded-xl border border-white/20 overflow-hidden">
             <div className="p-6 border-b border-white/20">
-              <h2 className="text-2xl font-semibold text-white">User Management</h2>
-              <p className="text-gray-300 mt-1">Manage user roles and permissions</p>
+              <h2 className="text-2xl font-semibold text-white">
+                User Management
+              </h2>
+              <p className="text-gray-300 mt-1">
+                Manage user roles and permissions
+              </p>
             </div>
 
             <div className="overflow-x-auto">
@@ -217,7 +228,10 @@ function AdminPanel() {
                 </thead>
                 <tbody className="divide-y divide-white/10">
                   {users.map((userData) => (
-                    <tr key={userData.id} className="hover:bg-white/5 transition-colors">
+                    <tr
+                      key={userData.id}
+                      className="hover:bg-white/5 transition-colors"
+                    >
                       <td className="px-6 py-4 whitespace-nowrap">
                         <div className="flex items-center">
                           <div className="w-10 h-10 bg-gradient-to-br from-purple-400 to-blue-500 rounded-full flex items-center justify-center">
@@ -226,8 +240,12 @@ function AdminPanel() {
                             </span>
                           </div>
                           <div className="ml-4">
-                            <div className="text-white font-medium">{userData.name}</div>
-                            <div className="text-gray-400 text-sm">ID: {userData.id}</div>
+                            <div className="text-white font-medium">
+                              {userData.name}
+                            </div>
+                            <div className="text-gray-400 text-sm">
+                              ID: {userData.id}
+                            </div>
                           </div>
                         </div>
                       </td>
@@ -235,7 +253,11 @@ function AdminPanel() {
                         {userData.email}
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap">
-                        <span className={`inline-flex px-3 py-1 rounded-full text-xs font-medium border ${getRoleColor(userData.role)}`}>
+                        <span
+                          className={`inline-flex px-3 py-1 rounded-full text-xs font-medium border ${getRoleColor(
+                            userData.role
+                          )}`}
+                        >
                           {userData.role}
                         </span>
                       </td>
@@ -246,7 +268,9 @@ function AdminPanel() {
                               <select
                                 className="bg-slate-800 border border-gray-600 rounded px-3 py-1 text-white text-sm"
                                 defaultValue={userData.role}
-                                onChange={(e) => handleRoleChange(userData.id, e.target.value)}
+                                onChange={(e) =>
+                                  handleRoleChange(userData.id, e.target.value)
+                                }
                               >
                                 <option value="USER">User</option>
                                 <option value="INSTRUCTOR">Instructor</option>
@@ -293,13 +317,13 @@ function AdminPanel() {
           </div>
         )}
 
-        {/* Course Management Tab */}
         {activeTab === "courses" && (
           <div className="space-y-6">
-            {/* Create Course Section */}
             <div className="bg-white/10 backdrop-blur-sm rounded-xl border border-white/20 p-6">
               <div className="flex items-center justify-between mb-4">
-                <h2 className="text-2xl font-semibold text-white">Course Management</h2>
+                <h2 className="text-2xl font-semibold text-white">
+                  Course Management
+                </h2>
                 <button
                   onClick={() => setShowCreateCourse(!showCreateCourse)}
                   className="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-lg transition-colors font-medium"
@@ -309,7 +333,10 @@ function AdminPanel() {
               </div>
 
               {showCreateCourse && (
-                <form onSubmit={handleCreateCourse} className="bg-white/5 rounded-lg p-6 mb-6">
+                <form
+                  onSubmit={handleCreateCourse}
+                  className="bg-white/5 rounded-lg p-6 mb-6"
+                >
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
                       <label className="block text-gray-300 text-sm font-medium mb-2">
@@ -319,7 +346,12 @@ function AdminPanel() {
                         type="text"
                         required
                         value={courseForm.title}
-                        onChange={(e) => setCourseForm({...courseForm, title: e.target.value})}
+                        onChange={(e) =>
+                          setCourseForm({
+                            ...courseForm,
+                            title: e.target.value,
+                          })
+                        }
                         className="w-full bg-slate-800 border border-gray-600 rounded-lg px-3 py-2 text-white"
                         placeholder="Enter course title"
                       />
@@ -331,7 +363,12 @@ function AdminPanel() {
                       <input
                         type="text"
                         value={courseForm.category}
-                        onChange={(e) => setCourseForm({...courseForm, category: e.target.value})}
+                        onChange={(e) =>
+                          setCourseForm({
+                            ...courseForm,
+                            category: e.target.value,
+                          })
+                        }
                         className="w-full bg-slate-800 border border-gray-600 rounded-lg px-3 py-2 text-white"
                         placeholder="Enter course category"
                       />
@@ -344,7 +381,12 @@ function AdminPanel() {
                     <textarea
                       required
                       value={courseForm.description}
-                      onChange={(e) => setCourseForm({...courseForm, description: e.target.value})}
+                      onChange={(e) =>
+                        setCourseForm({
+                          ...courseForm,
+                          description: e.target.value,
+                        })
+                      }
                       className="w-full bg-slate-800 border border-gray-600 rounded-lg px-3 py-2 text-white h-24"
                       placeholder="Enter course description"
                     />
@@ -355,11 +397,16 @@ function AdminPanel() {
                     </label>
                     <select
                       value={courseForm.instructorId}
-                      onChange={(e) => setCourseForm({...courseForm, instructorId: e.target.value})}
+                      onChange={(e) =>
+                        setCourseForm({
+                          ...courseForm,
+                          instructorId: e.target.value,
+                        })
+                      }
                       className="w-full bg-slate-800 border border-gray-600 rounded-lg px-3 py-2 text-white"
                     >
                       <option value="">Select an instructor (optional)</option>
-                      {instructors.map(instructor => (
+                      {instructors.map((instructor) => (
                         <option key={instructor.id} value={instructor.id}>
                           {instructor.name} ({instructor.email})
                         </option>
@@ -384,14 +431,20 @@ function AdminPanel() {
                 </form>
               )}
 
-              {/* Courses List */}
               <div className="space-y-4">
                 {courses.map((course) => (
-                  <div key={course.id} className="bg-white/5 rounded-lg p-4 border border-white/10">
+                  <div
+                    key={course.id}
+                    className="bg-white/5 rounded-lg p-4 border border-white/10"
+                  >
                     <div className="flex items-start justify-between">
                       <div className="flex-1">
-                        <h3 className="text-lg font-semibold text-white mb-2">{course.title}</h3>
-                        <p className="text-gray-300 text-sm mb-3">{course.description}</p>
+                        <h3 className="text-lg font-semibold text-white mb-2">
+                          {course.title}
+                        </h3>
+                        <p className="text-gray-300 text-sm mb-3">
+                          {course.description}
+                        </p>
                         <div className="flex items-center space-x-4 text-sm">
                           {course.category && (
                             <span className="bg-purple-500/20 text-purple-300 px-2 py-1 rounded">
@@ -399,18 +452,21 @@ function AdminPanel() {
                             </span>
                           )}
                           <span className="text-gray-400">
-                            Instructor: {course.instructorName || "Not assigned"}
+                            Instructor:{" "}
+                            {course.instructorName || "Not assigned"}
                           </span>
                         </div>
                       </div>
                       <div className="flex items-center space-x-2 ml-4">
                         <select
                           value={course.instructorId || ""}
-                          onChange={(e) => handleAssignInstructor(course.id, e.target.value)}
+                          onChange={(e) =>
+                            handleAssignInstructor(course.id, e.target.value)
+                          }
                           className="bg-slate-800 border border-gray-600 rounded px-3 py-1 text-white text-sm"
                         >
                           <option value="">Assign Instructor</option>
-                          {instructors.map(instructor => (
+                          {instructors.map((instructor) => (
                             <option key={instructor.id} value={instructor.id}>
                               {instructor.name}
                             </option>
@@ -435,8 +491,6 @@ function AdminPanel() {
             </div>
           </div>
         )}
-
-      
       </div>
     </div>
   );

@@ -15,7 +15,6 @@ function Home() {
         MozOsxFontSmoothing: "grayscale",
       }}
     >
-      {/* Softer, lighter overlay for subtle effect */}
       <div className="absolute inset-0 bg-gradient-to-br from-white/30 via-purple-100/20 to-blue-100/20 z-0" />
       <div className="max-w-md w-full space-y-8 relative z-10">
         <div className="text-center">

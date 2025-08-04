@@ -29,9 +29,9 @@ function UploadContent() {
 
   const fetchAllCourses = async () => {
     try {
-      const token = localStorage.getItem('token');
+      const token = localStorage.getItem("token");
       const headers = {};
-      
+
       if (token) {
         headers.Authorization = `Bearer ${token}`;
       }
@@ -47,7 +47,7 @@ function UploadContent() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    
+
     if (!selectedCourse) {
       alert("Please select a course");
       return;
@@ -69,11 +69,11 @@ function UploadContent() {
     formData.append("url", description);
 
     try {
-      const token = localStorage.getItem('token');
+      const token = localStorage.getItem("token");
       const headers = {
         "Content-Type": "multipart/form-data",
       };
-      
+
       if (token) {
         headers.Authorization = `Bearer ${token}`;
       }
@@ -83,11 +83,10 @@ function UploadContent() {
       });
 
       alert("Content uploaded successfully!");
-      
+
       setTitle("");
       setDescription("");
       setSelectedCourse("");
-      
     } catch (error) {
       console.error("Upload error:", error);
       alert("Failed to upload content");
@@ -98,8 +97,12 @@ function UploadContent() {
     return (
       <div className="min-h-screen bg-gray-100 py-8 px-4 sm:px-6 lg:px-8">
         <div className="max-w-4xl mx-auto text-center">
-          <h1 className="text-3xl font-bold text-gray-800 mb-4">Access Denied</h1>
-          <p className="text-gray-600">Only instructors and admins can upload content.</p>
+          <h1 className="text-3xl font-bold text-gray-800 mb-4">
+            Access Denied
+          </h1>
+          <p className="text-gray-600">
+            Only instructors and admins can upload content.
+          </p>
         </div>
       </div>
     );
@@ -110,18 +113,29 @@ function UploadContent() {
       <div className="max-w-4xl mx-auto">
         <div className="text-center mb-8">
           <div className="mx-auto w-16 h-16 bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl flex items-center justify-center mb-4 shadow-lg">
-            <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
+            <svg
+              className="w-8 h-8 text-white"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M12 4v16m8-8H4"
+              />
             </svg>
           </div>
-          <h1 className="text-3xl font-bold text-gray-800 mb-2">Upload Content</h1>
+          <h1 className="text-3xl font-bold text-gray-800 mb-2">
+            Upload Content
+          </h1>
           <p className="text-gray-600">Add text content to your courses</p>
         </div>
 
         <div className="bg-white rounded-2xl p-8 border border-gray-200 shadow-lg">
           <form onSubmit={handleSubmit} className="max-w-2xl mx-auto">
             <div className="space-y-6">
-              {/* Course Selection */}
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
                   Select Course
@@ -141,7 +155,6 @@ function UploadContent() {
                 </select>
               </div>
 
-              {/* Content Title */}
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
                   Content Title
@@ -156,7 +169,6 @@ function UploadContent() {
                 />
               </div>
 
-              {/* Description */}
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
                   Description
@@ -171,14 +183,23 @@ function UploadContent() {
                 />
               </div>
 
-              {/* Submit Button */}
               <div className="pt-4">
                 <button
                   type="submit"
                   className="w-full flex justify-center items-center py-3 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-all duration-200"
                 >
-                  <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+                  <svg
+                    className="w-4 h-4 mr-2"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"
+                    />
                   </svg>
                   Upload Content
                 </button>

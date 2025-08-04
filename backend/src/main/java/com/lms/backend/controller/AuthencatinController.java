@@ -22,7 +22,7 @@ public class AuthencatinController {
         if (userOpt.isPresent()) {
             User user = userOpt.get();
 
-            // Direct password comparison (plain text)
+           
             if (loginData.password.equals(user.getPassword())) {
                 return ResponseEntity.ok(new LoginResponse(user));
             }

@@ -35,7 +35,7 @@ public class UserController {
     @PostMapping
     public ResponseEntity<User> createUser(@RequestBody User user) {
         try {
-            // Set default role if not provided
+            
             if (user.getRole() == null) {
                 user.setRole(Role.USER);
             }

@@ -25,7 +25,7 @@ public class EnrollmentService {
     private CourseRepository courseRepository;
 
     public Enrollment enrollStudent(Long studentId, Long courseId) {
-        // Check if already enrolled
+       
         if (enrollmentRepository.existsByStudentIdAndCourseId(studentId, courseId)) {
             throw new RuntimeException("Student is already enrolled in this course");
         }

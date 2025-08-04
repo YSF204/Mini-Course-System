@@ -47,13 +47,11 @@ function Courses() {
     }
 
     try {
-      // Get auth token from localStorage
       const token = localStorage.getItem('token');
       const headers = {
         'Content-Type': 'application/json'
       };
       
-      // Add authorization header if token exists
       if (token) {
         headers.Authorization = `Bearer ${token}`;
       }

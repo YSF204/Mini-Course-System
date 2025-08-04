@@ -37,11 +37,11 @@ public class CourseService {
     }
 
     public void deleteCourse(Long id) {
-        // First delete all enrollments for this course
+      
         List<Enrollment> enrollments = enrollmentRepository.findByCourseId(id);
         enrollmentRepository.deleteAll(enrollments);
         
-        // Then delete the course (CourseContent will be deleted automatically due to cascade)
+       
         courseRepository.deleteById(id);
     }
 

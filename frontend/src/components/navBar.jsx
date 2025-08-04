@@ -6,7 +6,6 @@ function NavBar() {
   const { user, logout } = useAuth();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
-  // Check user roles
   const isUser = user?.role === "USER";
   const isInstructor = user?.role === "INSTRUCTOR";
   const isAdmin = user?.role === "ADMIN";
@@ -15,7 +14,6 @@ function NavBar() {
     <nav className="bg-gradient-to-r from-purple-600 via-blue-600 to-purple-700 shadow-lg sticky top-0 z-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
-          {/* Logo */}
           <div className="flex-shrink-0">
             <Link
               to="/"
@@ -25,7 +23,6 @@ function NavBar() {
             </Link>
           </div>
 
-          {/* Desktop Navigation */}
           <div className="hidden md:flex items-center space-x-6">
             <Link
               to="/"
@@ -39,8 +36,7 @@ function NavBar() {
             >
               Courses
             </Link>
-            
-            {/* Profile link for all logged-in users */}
+
             {user && (
               <Link
                 to="/profile"
@@ -49,8 +45,7 @@ function NavBar() {
                 Profile
               </Link>
             )}
-            
-            {/* Role-specific links */}
+
             {isUser && (
               <Link
                 to="/my-enrollments"
@@ -77,7 +72,6 @@ function NavBar() {
             )}
           </div>
 
-          {/* Desktop Auth */}
           <div className="hidden md:flex items-center space-x-4">
             {user ? (
               <>
@@ -112,7 +106,6 @@ function NavBar() {
             )}
           </div>
 
-          {/* Mobile menu button */}
           <div className="md:hidden">
             <button
               onClick={() => setIsMenuOpen(!isMenuOpen)}
@@ -144,7 +137,6 @@ function NavBar() {
           </div>
         </div>
 
-        {/* Mobile Navigation */}
         {isMenuOpen && (
           <div className="md:hidden border-t border-purple-500/20 py-4">
             <div className="flex flex-col space-y-2">
@@ -160,8 +152,7 @@ function NavBar() {
               >
                 Courses
               </Link>
-              
-              {/* Profile link for all logged-in users */}
+
               {user && (
                 <Link
                   to="/profile"
@@ -170,8 +161,7 @@ function NavBar() {
                   Profile
                 </Link>
               )}
-              
-              {/* Role-specific links */}
+
               {isUser && (
                 <Link
                   to="/my-enrollments"

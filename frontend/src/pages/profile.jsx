@@ -104,7 +104,7 @@ const Profile = () => {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          {/* User Section - Enrolled Courses */}
+          
           {user.role === "USER" && (
             <div className="bg-white rounded-2xl p-6 border border-gray-200 shadow-lg">
               <div className="flex items-center mb-6">
@@ -147,7 +147,7 @@ const Profile = () => {
             </div>
           )}
 
-          {/* Instructor Section - Teaching Courses */}
+          
           {user.role === "INSTRUCTOR" && (
             <div className="lg:col-span-2">
               <div className="bg-white rounded-2xl p-6 border border-gray-200 shadow-lg">
@@ -199,7 +199,7 @@ const Profile = () => {
             </div>
           )}
 
-          {/* Admin Section */}
+        
           {user.role === "ADMIN" && (
             <div className="lg:col-span-2">
               <div className="bg-white rounded-2xl p-6 border border-gray-200 shadow-lg">
